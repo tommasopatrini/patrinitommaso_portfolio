@@ -1198,3 +1198,135 @@ body:has([src*="eggleston"]) .project-cover[src*="eggleston"] {
         margin-top: 120px;
     }
 }
+
+
+
+/* ======================================= */
+/* --- ABJECTION ROOM: EXHIBITION EMBED --- */
+/* ======================================= */
+
+.exhibition-embed {
+    /* VALORI MODIFICABILI */
+    --embed-opacity: 1.0;
+    --embed-hover-opacity: 0.0;
+    --embed-shade: 0.20;
+    --embed-hover-shade: 0.45;
+
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 15px;
+    overflow: hidden;
+    background-color: #000;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Sito incorporato */
+.exhibition-embed iframe {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+
+    opacity: var(--embed-opacity);
+    transition: opacity 0.4s ease;
+
+    pointer-events: none;
+}
+
+/* Gradiente scuro sopra il sito */
+.exhibition-embed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, var(--embed-shade)) 0%,
+        rgba(0, 0, 0, 0.05) 50%,
+        rgba(0, 0, 0, var(--embed-shade)) 100%
+    );
+
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
+/* Link cliccabile */
+.exhibition-embed-link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: transparent;
+    text-decoration: none !important;
+    color: #FFFFFF !important;
+}
+
+/* Testo centrale */
+.exhibition-embed-label {
+    display: inline-block;
+
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+
+    text-align: center;
+    text-decoration: none !important;
+}
+
+/* HOVER: il sito quasi scompare */
+.exhibition-embed:hover iframe {
+    opacity: var(--embed-hover-opacity);
+}
+
+.exhibition-embed:hover::after {
+    background: rgba(0, 0, 0, var(--embed-hover-shade));
+}
+
+/* Il testo rimane sempre bianco pieno */
+.exhibition-embed-link:hover,
+.exhibition-embed-link:focus,
+.exhibition-embed-link:active,
+.exhibition-embed-link:visited {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    text-decoration: none !important;
+}
+
+.exhibition-embed-label {
+    transition: none;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+    .exhibition-embed {
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .exhibition-embed-label {
+        font-size: 14px;
+        line-height: 16px;
+    }
+}
